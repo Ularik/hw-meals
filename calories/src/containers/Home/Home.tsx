@@ -10,7 +10,8 @@ import { toast } from "react-toastify";
 
 const Home = () => {
     const [mealsList, setMealsList] = useState<Meal[]>([]);
-    const [isLoading, setIsLoading] = useState(false);
+    const [isLoading, setIsLoading] = useState<boolean>(false);
+    const [totalCalories, setTotalCalories] = useState<number>(0);
     const navigate = useNavigate();
 
     const fetchMeals = useCallback(async () => {
@@ -25,6 +26,10 @@ const Home = () => {
                     id: key           
                 };
               }),
+            );
+            const meals: Meal[] = Object.values(result.data);
+            setTotalCalories(
+              meals.reduce((acc, meal) => acc + Number(meal.calories), 0),
             );
         } catch (err) {
             console.log(err);
@@ -61,7 +66,7 @@ const Home = () => {
             my: "25px",
           }}
         >
-          <Box>Total calories:</Box>
+          <Box>Total calories: {totalCalories}</Box>
           <Box>
             <Button onClick={() => navigate("/meals/new")} variant="contained">
               Add new Meal

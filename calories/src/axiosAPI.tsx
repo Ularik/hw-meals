@@ -1,0 +1,7 @@
+import axios from "axios";
+
+const axiosAPI = axios.create({
+  baseURL: "https://js-30-ular-default-rtdb.europe-west1.firebasedatabase.app",
+});
+
+export default axiosAPI;

@@ -4,6 +4,7 @@ import Home from "./containers/Home/Home";
 import CreateNewMeal from "./containers/CreateNewMeal/CreateNewMeal";
 import { Container } from "@mui/material";
 import EditMeal from "./containers/EditMeal/EditMeal";
+import NotFound from "./containers/NotFound/NoteFound";
 
 
 const App = () => {
@@ -16,6 +17,7 @@ const App = () => {
           <Route path="/" element={<Home />} />
           <Route path="/meals/new" element={<CreateNewMeal/>}/>
           <Route path="meals/:id/edit" element={<EditMeal/>} />
+          <Route path="*" element={<NotFound/>}/>
         </Routes>
       </Container>
     </>

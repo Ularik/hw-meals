@@ -7,6 +7,7 @@ import FormControl from "@mui/material/FormControl";
 import Select, { type SelectChangeEvent } from "@mui/material/Select";
 import GlobalTypesOfMeal from "../../GlobalTypesOfMeal";
 import { Button } from "@mui/material";
+import { toast } from "react-toastify";
 
 
 interface Props {
@@ -30,6 +31,10 @@ const MealForm: React.FC<Props> = ({ defaultValue = null, onSubmitForm }) => {
 
     const onSubmitMeal = (e: React.FormEvent) => {
         e.preventDefault();
+        if ( mealForm.desc.trim() === '' || mealForm.calories === 0) {
+          toast.error('Fill all fields!');
+          return;
+        }
 
         onSubmitForm({ ...mealForm });
     }
@@ -66,6 +71,7 @@ const MealForm: React.FC<Props> = ({ defaultValue = null, onSubmitForm }) => {
               variant="outlined"
               multiline
               name="desc"
+              required
               onChange={onChangeForm}
               value={mealForm.desc}
               rows={4}
@@ -78,6 +84,7 @@ const MealForm: React.FC<Props> = ({ defaultValue = null, onSubmitForm }) => {
               type="number"
               label="Calories"
               variant="outlined"
+              required
               onChange={onChangeForm}
               name="calories"
               value={mealForm.calories}

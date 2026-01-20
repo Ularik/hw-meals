@@ -5,6 +5,7 @@ import { useEffect, useCallback, useState } from "react";
 import { useParams } from "react-router";
 import axiosAPI from "../../axiosAPI";
 import Spinner from "../../components/UI/Spinner/Spinner";
+import { toast } from "react-toastify";
 
 
 const EditMeal = () => {
@@ -18,6 +19,7 @@ const EditMeal = () => {
             setIsLoading(true);
             const result = await axiosAPI.put(`/meals/${params.id}.json`, form);
             setDefaultMeal(result.data);
+            toast.success('Update meal success!')
         } catch (err) {
             console.log(err);
         } finally {
